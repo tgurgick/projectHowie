@@ -39,10 +39,12 @@ _STAT_COLS = [
 def _nfl():
     try:
         import nfl_data_py as nfl  # lazy: slow import, and optional at module load
-    except ImportError as exc:
+    except ModuleNotFoundError as exc:
+        if exc.name != "nfl_data_py":
+            raise
         raise RuntimeError(
             "nfl_data_py is required for nflverse refresh; install with "
-            "`pip install -e '.[ingest]'` (or `pip install --no-deps nfl_data_py` on Python 3.12+)."
+            "`pip install -e '.[ingest]'` (or `pip install appdirs && pip install --no-deps nfl_data_py` on Python 3.12+)."
         ) from exc
     return nfl
 
