@@ -10,9 +10,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Optional
 
-# Scoring format short codes used throughout the schema (column suffixes, adp.format)
-FORMATS = ("std", "half", "ppr")
-
 _SCORING_TYPE_TO_FORMAT = {
     "standard": "std",
     "half_ppr": "half",

@@ -22,8 +22,6 @@ TEAM_FIX = {
     "SFO": "SF", "TBB": "TB", "LVR": "LV",
 }
 
-FANTASY_POSITIONS = {"QB", "RB", "WR", "TE", "K", "FB", "DST"}
-
 
 def name_key(name: str) -> str:
     n = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()

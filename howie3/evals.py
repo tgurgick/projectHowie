@@ -18,7 +18,6 @@ seasons <= 2024 only (no leakage).
 
 import sqlite3
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
 
 import numpy as np

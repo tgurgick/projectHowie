@@ -16,11 +16,10 @@ researched row beats the roster feed.
 """
 
 import io
-import json
 import sqlite3
 import urllib.request
 from datetime import datetime, timezone
-from typing import Dict, Iterable, List, Optional
+from typing import Dict, List, Optional
 
 STATUSES = ("active", "questionable", "injured", "out_season", "suspended",
             "holdout", "cut_risk", "released", "retired")

@@ -29,9 +29,6 @@ class FlowResult:
     runs: Dict[str, int] = field(default_factory=dict)  # pos -> picks in the last RUN_WINDOW
     n: int = 0
 
-    def p(self, uid: str, pick: int) -> Optional[float]:
-        return self.avail.get(uid, {}).get(pick)
-
 
 def draft_flow(pool: Sequence[PoolPlayer], state: DraftState, league: LeagueConfig,
                n: int = 300, horizon: int = 3, seed: Optional[int] = None,

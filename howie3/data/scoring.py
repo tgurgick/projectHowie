@@ -1,7 +1,5 @@
 """Fantasy point computation. One place, all three formats, vectorized."""
 
-from typing import Dict
-
 import pandas as pd
 
 # Shared base rules; formats differ only in reception value
