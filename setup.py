@@ -21,19 +21,18 @@ CORE_REQUIREMENTS = [
     "requests>=2.25.0",
     "python-dotenv>=1.0.0",
     "nfl_data_py>=0.3.0",
-    "beautifulsoup4>=4.9.0",
     "pyarrow>=10.0.0",  # nflverse parquet fallback for recent seasons
 ]
 
 EXTRAS = {
     "ai": ["anthropic>=0.21.0"],
     "viz": ["matplotlib>=3.5.0", "seaborn>=0.12.0"],
-    "dev": ["pytest>=7.0.0", "pytest-asyncio>=0.21.0", "black>=22.0.0", "mypy>=1.0.0", "types-requests"],
+    "dev": ["pytest>=7.0.0", "black>=22.0.0", "mypy>=1.0.0", "types-requests"],
     # Everything the deprecated v2 stack additionally needs
     "legacy": [
         "openai>=1.0.0", "anthropic>=0.21.0", "sqlalchemy>=2.0.0",
         "aiohttp>=3.8.0", "pydantic>=2.0.0", "scikit-learn>=1.0.0",
-        "joblib>=1.0.0", "openpyxl>=3.0.0", "python-dateutil>=2.8.0",
+        "joblib>=1.0.0", "openpyxl>=3.0.0", "beautifulsoup4>=4.9.0",
     ],
 }
 EXTRAS["all"] = sorted({dep for deps in EXTRAS.values() for dep in deps})
