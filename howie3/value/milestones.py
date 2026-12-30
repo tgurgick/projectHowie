@@ -57,7 +57,7 @@ def player_games(conn: sqlite3.Connection, uid: str, fmt: str,
     out = []
     for r in rows:
         pos = r["position"] if r["position"] in MILESTONES else None
-        flags = {label: bool(pred(r)) for label, pred in MILESTONES.get(pos, [])}
+        flags = {label: bool(pred(r)) for label, pred in (MILESTONES[pos] if pos else [])}
         out.append({
             "season": r["season"], "week": r["week"], "opp": r["opponent"],
             "pts": round(r["pts"] or 0.0, 1),

@@ -24,7 +24,9 @@ def find_repo_root(start: Optional[Path] = None) -> Path:
     """Walk up from this file (or a given path) to the repo root."""
     p = (start or Path(__file__).resolve()).parent
     for candidate in [p, *p.parents]:
-        if (candidate / "data").is_dir() and (candidate / "howie3").is_dir():
+        if (candidate / "howie3").is_dir() and (
+            (candidate / "data").is_dir() or (candidate / "setup.py").is_file()
+        ):
             return candidate
     raise RuntimeError("Could not locate projectHowie repo root")
 

@@ -247,7 +247,7 @@ def compute(conn: sqlite3.Connection, pool: Sequence) -> None:
             gutted = room and room["vacated"] >= VACATED_ROOM and room["rank_in_room"] <= 2
             researched = p.uid in vol
             if gutted or researched:
-                why = (f"{room['vacated']:.0%} of the room's volume left" if gutted
+                why = (f"{room['vacated']:.0%} of the room's volume left" if (gutted and room is not None)
                        else "researched path to volume")
                 badges.append(Badge("PATH", "PATH", BADGE_NUDGE, why))
 
