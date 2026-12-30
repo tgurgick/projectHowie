@@ -9,7 +9,6 @@ from typing import Callable, List, Optional, Tuple
 from ..config import Settings
 from ..db import connect
 from .integrity import verify_integrity
-from .names import TEAM_FIX
 from .sources import dynastyprocess, ffcalculator, legacy_intel, nflverse, pff, pff_sos
 
 NFL_TEAMS = [

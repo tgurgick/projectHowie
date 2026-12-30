@@ -8,7 +8,6 @@ perceived a few picks earlier, and vice versa. Modest by design — the bots
 stay market-driven, tilted toward the room's habits."""
 
 import json
-import re
 from pathlib import Path
 from typing import Dict, List, Optional
 
