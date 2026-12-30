@@ -19,13 +19,9 @@ import threading
 import time
 from dataclasses import asdict, dataclass, field
 from enum import Enum
-from io import StringIO
-from typing import Any, AsyncIterator, Awaitable, Callable, Dict, Iterator, List, Mapping, Optional, Sequence, Union
-
-from rich.console import Console
+from typing import Any, AsyncIterator, Callable, Dict, Iterator, List, Mapping, Optional, Sequence
 
 from .config import Settings
-from . import views
 
 
 logger = logging.getLogger(__name__)
@@ -111,9 +107,6 @@ class AgentRunState:
     tool_calls: int = 0
     deadline: float = 0.0
     fingerprints: Dict[str, int] = field(default_factory=dict)
-
-
-ToolHandler = Callable[[Dict[str, Any], Settings], Union[str, Awaitable[str]]]
 
 
 SYSTEM = """You are Howie, a fantasy-football strategy analyst.
@@ -285,16 +278,6 @@ def safe_query(settings: Settings, sql: str) -> str:
     finally:
         if conn is not None:
             conn.close()
-
-
-def _render(renderables: Any) -> str:
-    """Render Rich views to plain text before placing them in model context."""
-
-    console = Console(record=True, width=120, file=StringIO())
-    # views return a LIST of renderables; printing the list itself would emit reprs
-    for item in renderables if isinstance(renderables, (list, tuple)) else [renderables]:
-        console.print(item)
-    return console.export_text(styles=False).strip()
 
 
 def _query_tool(args: Dict[str, Any], settings: Settings) -> str:
