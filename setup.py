@@ -20,13 +20,13 @@ CORE_REQUIREMENTS = [
     "numpy>=1.21.0",
     "requests>=2.25.0",
     "python-dotenv>=1.0.0",
-    "nfl_data_py>=0.3.0",
     "beautifulsoup4>=4.9.0",
     "pyarrow>=10.0.0",  # nflverse parquet fallback for recent seasons
 ]
 
 EXTRAS = {
     "ai": ["anthropic>=0.21.0"],
+    "ingest": ["nfl_data_py>=0.3.0"],
     "viz": ["matplotlib>=3.5.0", "seaborn>=0.12.0"],
     "dev": ["pytest>=7.0.0", "pytest-asyncio>=0.21.0", "black>=22.0.0", "mypy>=1.0.0", "types-requests"],
     # Everything the deprecated v2 stack additionally needs

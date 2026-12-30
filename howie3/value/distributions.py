@@ -178,7 +178,7 @@ def build_sim_players(
         playable_idx = [w for w in range(17) if (bye is None or w != bye - 1)]
         mean_mult = float(np.mean(mults[playable_idx])) if playable_idx else 1.0
         if mean_mult > 0:
-            mults = mults / mean_mult
+            mults /= mean_mult
 
         # Calibration invariant: E[simulated season points] == proj.
         # Weekly mean is spread over expected PLAYED weeks (playable * p_play).
